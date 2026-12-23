@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo App</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="todo-card" aria-labelledby="app-title">
+      <header class="todo-header">
+        <div class="todo-header-text">
+          <h1 id="app-title" class="todo-title">Todo App</h1>
+          <p class="todo-subtitle">Stay organized and track what matters next.</p>
+        </div>
+        <span id="remaining-badge" class="count-badge" aria-live="polite">0 left</span>
+      </header>
+
+      <div class="todo-body">
+        <form id="todo-form" class="todo-form" novalidate>
+          <label for="todo-input" class="sr-only">New todo task</label>
+          <div class="todo-form-row">
+            <input
+              id="todo-input"
+              class="todo-input"
+              type="text"
+              placeholder="Enter a todo"
+              autocomplete="off"
+              aria-describedby="input-feedback"
+            >
+            <button id="add-todo-btn" class="btn btn-primary" type="submit">Add Todo</button>
+          </div>
+          <p id="input-feedback" class="input-feedback" role="alert" aria-live="polite"></p>
+        </form>
+
+        <div class="todo-controls">
+          <div class="filter-group" role="group" aria-label="Filter todos">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">Active</button>
+            <button type="button" class="filter-btn" data-filter="completed" aria-pressed="false">Completed</button>
+          </div>
+        </div>
+
+        <ul id="todo-list" class="todo-list" aria-label="Todo items"></ul>
+        <p id="empty-state" class="empty-state" hidden></p>
+        <p id="status-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+      </div>
+
+      <footer class="todo-footer">
+        <p id="todo-counter" class="todo-counter" aria-live="polite">0 tasks remaining</p>
+        <button id="clear-completed-btn" class="btn btn-secondary clear-completed-btn" type="button" disabled>
+          Clear Completed
+        </button>
+      </footer>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
